@@ -1,22 +1,35 @@
 # Ancor OS
 
-Sistema operativo personalizado basado en **Debian 12**, disponible en versiones de **32 bits** y **64 bits**.
+**Ancor OS** es una distribución Linux personalizada y ligera basada en **Debian 12 (Bookworm)**, diseñada para ofrecer un sistema estable, rápido y funcional tanto en equipos modernos como en ordenadores con hardware antiguo.
 
-## Descarga
+---
 
-Por limitaciones de tamaño y alojamiento (aunque es muy rápida la descarga!), **Mail.ee** es actualmente el único sitio donde está alojada la descarga:
+## Características principales
 
-* **Descarga oficial (32 bits y 64 bits):** [Descargar desde Mail.ee](https://files.mail.ee/share/b2d95e99641bb9c552c92de88630664c06d31945)
+* **Base sólida:** Construido sobre Debian 12, combinando estabilidad, compatibilidad de paquetes y bajo consumo de recursos.
+* **Soporte dual de arquitectura:** Disponible tanto para procesadores de **32 bits** como de **64 bits**, ideal para recuperar equipos antiguos sin renunciar a un entorno actual.
+* **Listo para usar:** Configuración optimizada para arrancar y trabajar desde el primer momento sin procesos pesados en segundo plano.
 
-## Estructura del repositorio
+---
 
-* `config/` — Archivos de configuración y personalización del sistema.
-* `scripts/` — Scripts auxiliares para la preparación o montaje.
-* `docs/` — Documentación y notas del proyecto.
-* `build.sh` — Script principal de compilación/construcción.
+## Descarga oficial
 
-*(Los directorios temporales y de salida como `build_work/` y `out/` quedan fuera del control de versiones mediante `.gitignore`).*
+Debido al tamaño de las imágenes ISO y a las limitaciones de almacenamiento en plataformas gratuitas, **Mail.ee** es actualmente el único servidor donde se encuentran alojadas las versiones oficiales:
 
-## Autor
+* **Descargar Ancor OS (32 bits y 64 bits):** [Acceder al enlace de descarga en Mail.ee](https://files.mail.ee/share/b2d95e99641bb9c552c92de88630664c06d31945)
 
-Hecho por **Ancor Montalvo Pena** (`anmp28`).
+---
+
+## Instalación rápida
+
+1. Descarga la imagen ISO correspondiente a la arquitectura de tu equipo (**32 bits** o **64 bits**) desde el enlace anterior.
+2. Graba la ISO en una memoria USB utilizando herramientas como **Rufus**, **BalenaEtcher** o **Ventoy**.
+3. Arranca el ordenador desde el USB seleccionándolo en el menú de arranque (*Boot Menu* / BIOS) y sigue el asistente de instalación.
+
+---
+
+## Autor y contacto
+
+* **Desarrollador:** Ancor Montalvo
+* **Portfolio:** [4nc0r.vercel.app](https://4nc0r.vercel.app)
+* **Contacto:** `ancorpk@mail.ee`
