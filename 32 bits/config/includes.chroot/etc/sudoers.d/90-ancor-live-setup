@@ -1,0 +1,2 @@
+# Permite a la ventana de bienvenida Live configurar el usuario temporal en RAM sin pedir clave previa
+ancor ALL=(root) NOPASSWD: /usr/local/bin/ancor-setup-live-user.sh

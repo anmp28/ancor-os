@@ -1,0 +1,4 @@
+# Configuración de zram-tools para equipos de 2-4 GB de RAM
+ALGO=zstd
+PERCENT=50
+PRIORITY=100

@@ -1,0 +1,2 @@
+# Ancor OS 1.1.0: reducir consumo de RAM de Chromium en equipos de 4 GB DDR2
+export CHROMIUM_FLAGS="${CHROMIUM_FLAGS:-} --process-per-site --disable-gpu-sandbox"

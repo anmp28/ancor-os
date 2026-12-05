@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Personalizar Ancor OS
+GenericName=Personalización del sistema
+Comment=Cambiar tema claro/oscuro, fondo de pantalla y perfil de rendimiento
+Exec=/usr/local/bin/ancor-personalizar.py
+Icon=preferences-desktop-theme
+Terminal=false
+StartupNotify=true
+Categories=Settings;System;

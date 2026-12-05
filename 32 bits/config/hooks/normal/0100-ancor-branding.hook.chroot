@@ -1,0 +1,117 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+echo "[ANCOR-HOOK] Aplicando identidad Ancor OS 1.1.0 (XFCE ligero), tienda, Calamares y optimizaciones..."
+
+# 1. Identidad del sistema (/etc/os-release, /etc/lsb-release, hostname)
+cat > /etc/os-release << 'EOF'
+PRETTY_NAME="Ancor OS 1.1.0 32-bit (Bookworm)"
+NAME="Ancor OS"
+VERSION_ID="1.1.0"
+VERSION="1.1.0"
+VERSION_CODENAME=bookworm
+ID=ancor-os
+ID_LIKE=debian
+HOME_URL="https://ancor-os.blogspot.com/"
+SUPPORT_URL="https://ancor-os.blogspot.com/"
+BUG_REPORT_URL="https://ancor-os.blogspot.com/"
+EOF
+
+cat > /etc/lsb-release << 'EOF'
+DISTRIB_ID="Ancor OS"
+DISTRIB_RELEASE="1.1.0"
+DISTRIB_CODENAME=bookworm
+DISTRIB_DESCRIPTION="Ancor OS 1.1.0 32-bit"
+EOF
+
+echo "Ancor OS 1.1.0 \\n \\l" > /etc/issue
+echo "Ancor OS 1.1.0" > /etc/issue.net
+echo "ancor-os" > /etc/hostname
+
+cat > /etc/hosts << 'EOF'
+127.0.0.1   localhost
+127.0.1.1   ancor-os
+::1         localhost ip6-localhost ip6-loopback
+EOF
+
+# 2. Locales en español por defecto
+sed -i 's/^# *es_ES.UTF-8 UTF-8/es_ES.UTF-8 UTF-8/' /etc/locale.gen
+locale-gen es_ES.UTF-8
+update-locale LANG=es_ES.UTF-8
+
+# 3. Activar servicios esenciales y acelerar arranque en Core 2 Duo / DDR2
+systemctl enable NetworkManager.service || true
+systemctl disable NetworkManager-wait-online.service || true
+systemctl enable zramswap.service || true
+systemctl enable earlyoom.service || true
+systemctl enable cups.service || true
+systemctl enable lightdm.service || true
+
+# Evitar que la tienda consuma RAM en segundo plano al iniciar sesión (solo abre bajo demanda)
+rm -f /etc/xdg/autostart/org.gnome.Software.desktop || true
+
+# 4. Habilitar repositorio Flathub en la tienda de aplicaciones (si hay red en build)
+if command -v flatpak >/dev/null 2>&1; then
+  flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo || true
+fi
+
+# 5. Configurar Calamares con branding de Ancor OS, unpackfs seguro, limpieza y notificación
+if [[ -f /etc/calamares/settings.conf ]]; then
+  python3 - << 'PYEOF'
+import re
+path = "/etc/calamares/settings.conf"
+with open(path, "r", encoding="utf-8") as f:
+    content = f.read()
+content = re.sub(r"^branding:.*$", "branding: ancor-os", content, flags=re.M)
+if "shellprocess@ancor-cleanup" not in content:
+    content = re.sub(
+        r"^(\s*)- umount$",
+        r"\1- shellprocess@ancor-cleanup\n\1- umount",
+        content,
+        count=1,
+        flags=re.M,
+    )
+with open(path, "w", encoding="utf-8") as f:
+    f.write(content)
+PYEOF
+fi
+
+if [[ -d /etc/calamares/modules ]]; then
+  cat > /etc/calamares/modules/unpackfs.conf << 'EOF'
+---
+unpack:
+    -   source: "/run/live/medium/live/filesystem.squashfs"
+        sourcefs: "squashfs"
+        destination: ""
+EOF
+fi
+
+if [[ -f /etc/calamares/modules/users.conf ]]; then
+  sed -i 's/^doAutologin:.*/doAutologin: false/' /etc/calamares/modules/users.conf || true
+fi
+
+if [[ -f /etc/calamares/modules/finished.conf ]]; then
+  if grep -q '^notifyOnFinished:' /etc/calamares/modules/finished.conf; then
+    sed -i 's/^notifyOnFinished:.*/notifyOnFinished: true/' /etc/calamares/modules/finished.conf || true
+  else
+    echo 'notifyOnFinished: true' >> /etc/calamares/modules/finished.conf
+  fi
+fi
+
+# Permisos estrictos para sudoers y scripts de Ancor OS
+if [[ -f /etc/sudoers.d/90-ancor-live-setup ]]; then
+  chown root:root /etc/sudoers.d/90-ancor-live-setup
+  chmod 0440 /etc/sudoers.d/90-ancor-live-setup
+fi
+chmod +x /usr/local/bin/ancor-* || true
+
+# 6. Evitar acceso directo duplicado "Install Debian" (solo dejar "Instalar Ancor OS")
+rm -f /usr/share/applications/install-debian.desktop \
+      /etc/xdg/autostart/calamares-desktop-icon.desktop \
+      /etc/skel/Desktop/install-debian.desktop \
+      /etc/skel/Escritorio/install-debian.desktop \
+      /lib/live/config/*calamares* || true
+
+# 7. Actualizar caché de iconos y base de datos de aplicaciones
+update-desktop-database /usr/share/applications || true
+gtk-update-icon-cache -f /usr/share/icons/hicolor || true
