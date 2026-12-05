@@ -1,4 +1,9 @@
 # Ancor OS
+![Base](https://img.shields.io/badge/Base-Debian%2012-A81D33?style=flat&logo=debian&logoColor=white)
+![Arquitectura](https://img.shields.io/badge/Arquitectura-32--bit%20%7C%2064--bit-2ea44f?style=flat)
+![Último commit](https://img.shields.io/github/last-commit/anmp28/ancor-os?style=flat&label=%C3%9Altimo%20commit)
+![Tamaño del repo](https://img.shields.io/github/repo-size/anmp28/ancor-os?style=flat&label=Tama%C3%B1o)
+![Estrellas](https://img.shields.io/github/stars/anmp28/ancor-os?style=flat&label=Stars)
 
 **Ancor OS** es una distribución Linux personalizada y ligera basada en **Debian 12 (Bookworm)**, diseñada para ofrecer un sistema estable, rápido y funcional tanto en equipos modernos como en ordenadores con hardware antiguo.
 
