@@ -19,11 +19,11 @@
 
 ## Descarga oficial
 
-Debido al tamaño de las imágenes ISO y a las limitaciones de almacenamiento en plataformas gratuitas, **Mail.ee** es actualmente el único servidor donde se encuentran alojadas las versiones oficiales:
+Desde ahora en adelante, tenemos dos servidores oficiales:
 
 * **Descargar Ancor OS (32 bits y 64 bits):** [Acceder al enlace de descarga en Mail.ee](https://files.mail.ee/share/b2d95e99641bb9c552c92de88630664c06d31945)
-
----
+* **Descargar Ancor OS(64 bits):** [Acceder al enlace de descarga en Github] (https://github.com/anmp28/ancor-os/releases/download/v1.1.0/ancor-os-1.0-amd64.iso)
+* ---
 
 ## Instalación rápida
 
