@@ -1,9 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Bienvenida de Ancor OS
-Comment=Muestra la ventana de bienvenida y el acceso al instalador solo en modo Live-USB
-Exec=/usr/local/bin/ancor-live-session.sh
-Icon=/usr/share/ancor-os/icon.png
-Terminal=false
-NoDisplay=true
-X-GNOME-Autostart-enabled=true
